@@ -621,6 +621,75 @@ html.has-cur,html.has-cur *{cursor:none!important}
 html.has-cur input,html.has-cur textarea{cursor:text!important}
 @media (hover:none),(pointer:coarse){.cur-dot,.cur-ring,.cur-glow{display:none!important}}
 @media (prefers-reduced-motion:reduce){.xi-now::before{animation:none}.xi-frame img{transition:none}}
+
+/* ---------- v8: light grey bookends (top + experience) ---------- */
+nav{background:rgba(233,236,240,.94);border-bottom:1px solid var(--rule)}
+nav .me{color:var(--ink)}
+nav ul a{color:#586374}
+nav ul a:hover,nav ul a.on{color:var(--ink)}
+.hero{background:linear-gradient(180deg,#E3E6EB 0%,#ECEEF1 70%,#F1F3F6 100%);color:var(--ink)}
+.hero .glow{opacity:.12!important}
+.hero .tag{color:#586374}
+.hero h1{color:var(--ink)}
+.hero h1 em{-webkit-text-stroke:1.5px #2F5BFF}
+.hero h1 .grad{background-image:linear-gradient(90deg,#2F5BFF,#0E9C6B,#D6336C,#2F5BFF)}
+.hero .sub-h{color:var(--ink)}
+.hero .hero-tag{color:#0E9C6B}
+.hero .lede{color:#3D4757}
+.hero .btn.ghost{border-color:rgba(12,23,38,.28);color:var(--ink)}
+.hero .btn.ghost:hover{border-color:var(--ink);background:rgba(12,23,38,.05)}
+.hero .stats{border-top-color:rgba(12,23,38,.12)}
+.hero .stat{border-right-color:rgba(12,23,38,.12)}
+.hero .stat:nth-child(-n+2){border-bottom-color:rgba(12,23,38,.12)}
+.hero .stat b{color:var(--ink)}
+.hero .stat b small{color:#2F5BFF}
+.hero .stat>span{color:#586374}
+.hero .board{background:#fff;border-color:var(--rule);box-shadow:0 18px 40px rgba(12,23,38,.08)}
+.hero .board-top{color:#586374}
+.hero .board-top b{color:var(--ink)}
+.hero .board-top .shipped{color:#0E9C6B}
+.hero .col{background:#F1F3F6}
+.hero .col h5{color:#586374}
+.hero .col h5 i{color:#8C99AD}
+.hero .kcard{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(12,23,38,.08);border-color:var(--rule)}
+.hero .col.done .kcard{background:#E6F6EF}
+.hero .board-foot{color:#586374}
+.hero .board-foot .bar{background:#E1E6ED}
+.ticker{background:linear-gradient(90deg,#DADEE4,#E5E8EC 50%,#DADEE4);color:#3D4757;box-shadow:inset 0 1px 0 rgba(12,23,38,.08),inset 0 -1px 0 rgba(12,23,38,.08);border-top:1px solid rgba(12,23,38,.06)}
+.ticker span::after{color:#0E9C6B}
+.ticker.alt{background:linear-gradient(90deg,#E1E4E9,#EBEDF0 50%,#E1E4E9);box-shadow:inset 0 1px 0 rgba(12,23,38,.08),inset 0 -1px 0 rgba(12,23,38,.08)}
+.ticker.alt span{color:#4A5262}
+.ticker.alt span::after{color:#2F5BFF}
+#experience.dark{background:linear-gradient(180deg,#F1F3F6 0%,#E8EBEF 30%,#E3E6EB 100%);color:var(--ink)}
+#experience.dark .tag{color:#586374}
+#experience.dark h2{color:var(--ink)}
+#experience .subhead{color:var(--ink)}
+#experience .xco-pill{border-color:var(--rule);background:#fff;color:#586374}
+#experience .xco-pill:hover,#experience .xco-pill.on{border-color:#0E9C6B;color:var(--ink);background:#E6F6EF}
+#experience .xtl-line{background:rgba(12,23,38,.1)}
+#experience .xi-card{background:#fff;border-color:var(--rule);box-shadow:0 10px 30px rgba(12,23,38,.05)}
+#experience .xi-card:hover{border-color:rgba(14,156,107,.45);box-shadow:0 18px 40px rgba(12,23,38,.1)}
+#experience .xi-now{color:#0E9C6B}
+#experience .xi-now::before{background:#0E9C6B}
+#experience .xi-period{color:#2F5BFF}
+#experience .xi-loc{color:#586374}
+#experience .xi-card h4{color:var(--ink)}
+#experience .xi-co{color:#0E9C6B}
+#experience .xi-pm{color:#586374}
+#experience .xi-list li{color:#3D4757}
+#experience .xi-list b{color:var(--ink)}
+#experience .xi-metrics div{background:#F1F3F6;border-color:var(--rule)}
+#experience .xi-metrics b{color:var(--ink)}
+#experience .xi-metrics span{color:#586374}
+#experience .xi-card .xlinks a{color:#2F5BFF;border-color:rgba(47,91,255,.35)}
+#experience .xi-card .xlinks a:hover{color:var(--ink);border-color:var(--ink)}
+#experience .xi.on .xi-dot{border-color:#0E9C6B}
+#experience .xi-year{-webkit-text-stroke:1px rgba(12,23,38,.16)}
+#experience .xi-dot.dk,#experience .xco-ic.dk{background:#17253A}
+#experience .edu div,#experience .kit div{background:#fff;border-color:var(--rule)}
+#experience .edu h4{color:var(--ink)}
+#experience .edu .where{color:#2F5BFF}
+#experience .edu p,#experience .kit ul{color:#3D4757}
 </style>
 </head>
 <body>
@@ -739,7 +808,7 @@ html.has-cur input,html.has-cur textarea{cursor:text!important}
       <div>
         <p class="tag">Equitron Medica · Lab equipment · 2021–23</p>
         <h2 style="margin-top:10px">From Audit Failures to a Product Fix</h2>
-        <p class="one">Finding why sterilization records had gaps, then building a monitor to catch them.</p>
+        <p class="one">Identifying why sterilization records had missing data, and building a dashboard that detects the gaps automatically.</p>
         <div class="chips"><span class="chip"><b>Role</b>R&amp;D Automation Engineer</span><span class="chip"><b>Users</b>Lab customers, operators, auditors</span></div>
         <div class="pmskills" aria-label="PM skills shown"><span>Customer research</span><span>Data analysis</span><span>Root cause</span><span>Feature definition</span></div>
       </div>
@@ -1277,7 +1346,7 @@ html.has-cur input,html.has-cur textarea{cursor:text!important}
   if(matchMedia('(hover: none), (pointer: coarse)').matches)return;
   var root=document.documentElement,dot=document.getElementById('curDot'),ring=document.getElementById('curRing'),glow=document.getElementById('curGlow');
   var mx=-100,my=-100,rx=-100,ry=-100,gx=-100,gy=-100,shown=false;
-  var darkSel='.dark,.hero,nav,.xi-card,.line-panel,.kit div,.edu div,footer.dark';
+  var darkSel='.line-panel,.wcard .cover,.res';
   var hoverSel='a,button,[role="button"],.wcard,.xi-card,.dl-card,.xi-photo,.xco-pill,.chip,label,summary';
   document.addEventListener('mousemove',function(e){
     mx=e.clientX;my=e.clientY;

@@ -1073,7 +1073,7 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
 </div>
 <div class="qa">
 <div class="q" data-rv style="--d:0.00s"><h3>What is your background?</h3><p>An Executive Certificate in Product Management from IIM Ranchi and a B.E. in Electrical Engineering. I've spent five years building products in automation and medical equipment, and my starting point is always how people actually use something. The product is shaped around that.</p></div>
-<div class="q" data-rv style="--d:0.06s"><h3>What are you moving into?</h3><p>Product management at software companies. I already take products from idea to launch: a real-time downtime dashboard, new machines from concept to launch, and two 0-to-1 builds. Now I want to do that full time in IT.</p></div>
+<div class="q" data-rv style="--d:0.06s"><h3>What are you moving into?</h3><p>Product management roles at software and IT companies. I have already led products from idea to launch, including a real-time downtime dashboard, new connector machines and two 0-to-1 builds. My next step is to bring that experience to software products full time.</p></div>
 <div class="q" data-rv style="--d:0.00s"><h3>How do you prioritise work?</h3><p>With RICE and MoSCoW, tied to a clear North Star metric. I back decisions with data: Pareto and root cause analysis, OEE trends in Power BI, and direct feedback from the people who use the product every day.</p></div>
 <div class="q" data-rv style="--d:0.06s"><h3>Which tools do you use?</h3><p>Jira for Agile and Scrum delivery, Figma for wireframes, Miro for discovery and mapping, Power BI and Excel for reporting, GA4 for tracking plans and Salesforce for workflow automation.</p></div>
 <div class="q" data-rv style="--d:0.00s"><h3>What kind of products do you build?</h3><p>Products that fix a real problem for the people using them: DowntimeIQ, a live downtime dashboard; a monitor that catches missing data in sterilization records; a 0-to-1 Petri dish filling line; a robotic welding system built with the customer; and Deltapath, a career transition platform written up as a full PRD.</p></div>
@@ -1232,7 +1232,7 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
 
   /* hero kanban board */
   (function(){
-    var items=[["Hourly operator view","Feature","#14B37D"],["Gap alert for missing data","Feature","#E5407A"],["Role-fit shortlist","Feature","#2F5BFF"],["Customer review notes","Research","#D99A00"],["Weekly report export","Feature","#14B37D"],["Onboarding flow","UX","#7A4DF0"],["Fix: shift filter","Bug","#E5484D"],["Operator interviews","Research","#D99A00"],["Diagnostic verdict screen","Feature","#2F5BFF"],["OEE trend chart","Feature","#0E9FC0"]];
+    var items=[["Hourly live view","Feature","#14B37D"],["Gap alert for missing data","Feature","#E5407A"],["Role-fit shortlist","Feature","#2F5BFF"],["Customer review notes","Research","#D99A00"],["Weekly report export","Feature","#14B37D"],["Onboarding flow","UX","#7A4DF0"],["Fix: shift filter","Bug","#E5484D"],["User interviews","Research","#D99A00"],["Diagnostic verdict screen","Feature","#2F5BFF"],["OEE trend chart","Feature","#0E9FC0"]];
     var cols=[].slice.call(document.querySelectorAll('#cols .col'));
     var cards=items.map(function(it,i){var d=document.createElement('div');d.className='kcard';d.style.setProperty('--k',it[2]);d.innerHTML=it[0]+'<small>'+it[1]+'</small>';return {el:d,col:[0,0,0,1,1,2,3,3,3,0][i]};});
     var shipped=3,ship=document.getElementById('shipCount'),bar=document.getElementById('sprintBar'),pct=document.getElementById('sprintPct');

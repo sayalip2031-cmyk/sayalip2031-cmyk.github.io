@@ -699,8 +699,6 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
 .hero .col{transition:background .15s,box-shadow .15s}
 .hero .col.over{background:#E8EEFF;box-shadow:inset 0 0 0 2px #2F5BFF}
 .board-ctl{display:flex;align-items:center;gap:10px}
-#boardPlay{font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#2F5BFF;background:#EEF2FF;border:1px solid #C9D5FF;border-radius:999px;padding:5px 10px;cursor:pointer}
-#boardPlay:hover{background:#2F5BFF;color:#fff}
 .board-tip{margin:10px 2px 0;min-height:34px;font:400 12.5px/1.45 var(--body);color:#586374}
 .board-tip b{color:var(--ink);font-weight:600}
 .shipped b{display:inline-block}
@@ -752,7 +750,7 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
         </div>
       </div>
       <div class="board" id="board" aria-label="Interactive product sprint board">
-        <div class="board-top"><span><b>Product sprint</b> · try it</span><span class="board-ctl"><button type="button" id="boardPlay" aria-pressed="true">Pause</button><span class="shipped">Shipped: <b id="shipCount">3</b></span></span></div>
+        <div class="board-top"><span><b>Product sprint</b> · try it</span><span class="board-ctl"><span class="shipped">Shipped: <b id="shipCount">3</b></span></span></div>
         <div class="cols" id="cols">
           <div class="col" data-col="0"><h5>Backlog <i></i></h5></div>
           <div class="col" data-col="1"><h5>In progress <i></i></h5></div>
@@ -1263,7 +1261,7 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
     ];
     var start=[3,3,3,2,1,1,0,0,0,0];
     var board=document.getElementById('board'),cols=[].slice.call(document.querySelectorAll('#cols .col'));
-    var tip=document.getElementById('boardTip'),btn=document.getElementById('boardPlay');
+    var tip=document.getElementById('boardTip');
     var ship=document.getElementById('shipCount'),bar=document.getElementById('sprintBar'),pct=document.getElementById('sprintPct');
     var shipped=3,auto=!reduce,hovering=false,dragged=null,defTip=tip.innerHTML,lock=0;
     var cards=items.map(function(it,i){
@@ -1295,9 +1293,6 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
     counts();
     board.addEventListener('mouseenter',function(){hovering=true;});
     board.addEventListener('mouseleave',function(){hovering=false;tip.innerHTML=defTip;});
-    function setAuto(v){auto=v;btn.setAttribute('aria-pressed',v?'true':'false');btn.textContent=v?'❚❚ Pause':'▶ Auto-play';}
-    setAuto(auto);
-    btn.addEventListener('click',function(){setAuto(!auto);});
     setInterval(function(){
       if(!auto||hovering||document.hidden)return;
       var movable=cards.filter(function(c){return c.col<3;});

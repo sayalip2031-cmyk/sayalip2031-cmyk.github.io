@@ -690,6 +690,13 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
 #experience .edu h4{color:var(--ink)}
 #experience .edu .where{color:#2F5BFF}
 #experience .edu p,#experience .kit ul{color:#3D4757}
+/* about Q&A */
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.qa .q{background:var(--card);border:1px solid var(--rule);border-top:4px solid #2F5BFF;border-radius:14px;padding:22px 24px}
+.qa .q:nth-child(2){border-top-color:#14B37D}.qa .q:nth-child(3){border-top-color:#E64980}.qa .q:nth-child(4){border-top-color:#7C4DFF}.qa .q:nth-child(5){border-top-color:#F5B700}.qa .q:nth-child(6){border-top-color:#0E9C6B}
+.qa h3{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+.qa p{margin:0;color:var(--muted);line-height:1.65}
+@media (max-width:760px){.qa{grid-template-columns:1fr}}
 .pwr .res{background:#4F5764;border-color:#4F5764}
 .case .pwr .res{background:#4F5764}
 .pwr .res p{color:#F1F3F6}
@@ -707,6 +714,7 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
       <li class="opt"><a href="#journey" data-nav="journey">Journey</a></li>
       <li><a href="#work" data-nav="work">Work</a></li>
       <li class="opt"><a href="#approach" data-nav="approach">Approach</a></li>
+      <li class="opt"><a href="#about" data-nav="about">About</a></li>
       <li class="opt"><a href="#experience" data-nav="experience">Experience</a></li>
       <li><a href="#contact" data-nav="contact">Contact</a></li>
     </ul>
@@ -1053,6 +1061,23 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
 <div class="x" data-rv style="--d:.06s"><p class="from">4–5 machine programmes at TE</p><p class="to">Product lifecycle</p><p>I have owned products across the full lifecycle: research, concept, design, build, launch and improvement after launch. At TE, reusing proven concepts cut new machine development from 2 years to about 16 months.</p></div>
 <div class="x" data-rv style="--d:.12s"><p class="from">Suppliers · CFTs · customers</p><p class="to">Stakeholder management</p><p>I bring suppliers, cross-functional teams and customers together to agree on a solution, and make sure each owner follows through, whether on a quality issue at TE or a custom build at PAL.</p></div>
 <div class="x" data-rv style="--d:.18s"><p class="from">OEE · rejection · data integrity</p><p class="to">Metrics &amp; root cause</p><p>I track the numbers that matter. When one drops, I use root cause analysis (5M, why-why and Pareto) to find a cause we can fix. This raised OEE from 55% to 85% and cut rejection from 33% to 2%.</p></div>
+</div>
+</div>
+</section>
+
+<section id="about" style="border-top:1px solid var(--rule)">
+<div class="wrap">
+<div class="sec-head" data-rv>
+<h2>About Sayali</h2>
+<p class="prose">Quick answers to the questions people ask me most.</p>
+</div>
+<div class="qa">
+<div class="q" data-rv style="--d:0.00s"><h3>What is your background?</h3><p>An Executive Certificate in Product Management from IIM Ranchi and a B.E. in Electrical Engineering. I've spent five years building products in automation and medical equipment, and my starting point is always how people actually use something. The product is shaped around that.</p></div>
+<div class="q" data-rv style="--d:0.06s"><h3>What are you moving into?</h3><p>Product management at software companies. I already take products from idea to launch: a real-time downtime dashboard, new machines from concept to launch, and two 0-to-1 builds. Now I want to do that full time in IT.</p></div>
+<div class="q" data-rv style="--d:0.00s"><h3>How do you prioritise work?</h3><p>With RICE and MoSCoW, tied to a clear North Star metric. I back decisions with data: Pareto and root cause analysis, OEE trends in Power BI, and direct feedback from the people who use the product every day.</p></div>
+<div class="q" data-rv style="--d:0.06s"><h3>Which tools do you use?</h3><p>Jira for Agile and Scrum delivery, Figma for wireframes, Miro for discovery and mapping, Power BI and Excel for reporting, GA4 for tracking plans and Salesforce for workflow automation.</p></div>
+<div class="q" data-rv style="--d:0.00s"><h3>What kind of products do you build?</h3><p>Products that fix a real problem for the people using them: DowntimeIQ, a live downtime dashboard; a monitor that catches missing data in sterilization records; a 0-to-1 Petri dish filling line; a robotic welding system built with the customer; and Deltapath, a career transition platform written up as a full PRD.</p></div>
+<div class="q" data-rv style="--d:0.06s"><h3>How do you work with teams?</h3><p>Across functions, with design, quality, maintenance and production teams, and with customers and suppliers. I bring customers in for reviews during the build, feed what they say into the next iteration, and keep everyone clear on what we're shipping and why.</p></div>
 </div>
 </div>
 </section>

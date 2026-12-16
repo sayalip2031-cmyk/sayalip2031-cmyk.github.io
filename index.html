@@ -627,7 +627,7 @@ nav{background:rgba(219,223,229,.95);border-bottom:1px solid var(--rule)}
 nav .me{color:var(--ink)}
 nav ul a{color:#586374}
 nav ul a:hover,nav ul a.on{color:var(--ink)}
-.hero{background:linear-gradient(180deg,#D3D8DF 0%,#DCE0E6 70%,#E4E7EC 100%);color:var(--ink)}
+.hero{background:linear-gradient(180deg,rgba(174,183,195,0.45) 0%,rgba(194,201,210,0.45) 70%,rgba(212,216,224,0.45) 100%);color:var(--ink)}
 .hero .glow{opacity:.12!important}
 .hero .tag{color:#586374}
 .hero h1{color:var(--ink)}
@@ -660,7 +660,7 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
 .ticker.alt{background:linear-gradient(90deg,#D2D7DE,#DDE1E7 50%,#D2D7DE);box-shadow:inset 0 1px 0 rgba(12,23,38,.08),inset 0 -1px 0 rgba(12,23,38,.08)}
 .ticker.alt span{color:#4A5262}
 .ticker.alt span::after{color:#2F5BFF}
-#experience.dark{background:linear-gradient(180deg,#E4E7EC 0%,#DADEE4 30%,#D3D8DF 100%);color:var(--ink)}
+#experience.dark{background:linear-gradient(180deg,rgba(212,216,224,0.45) 0%,rgba(190,196,206,0.45) 30%,rgba(174,183,195,0.45) 100%);color:var(--ink)}
 #experience.dark .tag{color:#586374}
 #experience.dark h2{color:var(--ink)}
 #experience .subhead{color:var(--ink)}
@@ -690,6 +690,8 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
 #experience .edu h4{color:var(--ink)}
 #experience .edu .where{color:#2F5BFF}
 #experience .edu p,#experience .kit ul{color:#3D4757}
+/* background dots */
+#bgDots{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 /* interactive sprint board */
 .kcard{cursor:pointer;transition:transform .15s,box-shadow .15s;user-select:none}
 .hero .kcard{border-left:3px solid var(--k,#2F5BFF)}
@@ -718,7 +720,7 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="cur-glow" id="curGlow"></div><div class="cur-ring" id="curRing"></div><div class="cur-dot" id="curDot"></div>
+<canvas id="bgDots" aria-hidden="true"></canvas><div class="cur-glow" id="curGlow"></div><div class="cur-ring" id="curRing"></div><div class="cur-dot" id="curDot"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <nav aria-label="Main">
@@ -1244,6 +1246,30 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
 <script>
 (function(){
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* background dot network */
+  (function(){
+    var cv=document.getElementById('bgDots');if(!cv||!cv.getContext)return;
+    var ctx=cv.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,dots=[],mx=-999,my=-999;
+    var pal=['47,91,255','20,179,125','229,64,122','122,77,240','217,154,0','14,159,192'];
+    function size(){W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.round(Math.min(90,Math.max(28,W*H/16000)));
+      while(dots.length<n)dots.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:1.4+Math.random()*2,c:pal[Math.floor(Math.random()*pal.length)],a:.4+Math.random()*.35,p:Math.random()*6.28});
+      dots.length=n;}
+    function draw(t){ctx.clearRect(0,0,W,H);
+      for(var i=0;i<dots.length;i++){var d=dots[i];
+        if(!reduce){var dx=d.x-mx,dy=d.y-my,dd=dx*dx+dy*dy;if(dd<14400&&dd>1){var f=(1-Math.sqrt(dd)/120)*.6;d.x+=dx/Math.sqrt(dd)*f;d.y+=dy/Math.sqrt(dd)*f;}
+          d.x+=d.vx;d.y+=d.vy;if(d.x<-10)d.x=W+10;if(d.x>W+10)d.x=-10;if(d.y<-10)d.y=H+10;if(d.y>H+10)d.y=-10;}
+        for(var j=i+1;j<dots.length;j++){var e=dots[j],lx=d.x-e.x,ly=d.y-e.y,l=lx*lx+ly*ly;if(l<12100){ctx.strokeStyle='rgba(47,91,255,'+(0.16*(1-Math.sqrt(l)/110)).toFixed(3)+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(e.x,e.y);ctx.stroke();}}
+        var tw=reduce?1:(.75+.25*Math.sin(t/900+d.p));
+        ctx.fillStyle='rgba('+d.c+','+(d.a*tw).toFixed(3)+')';ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,6.283);ctx.fill();}
+    }
+    function loop(t){if(!document.hidden)draw(t||0);requestAnimationFrame(loop);}
+    size();window.addEventListener('resize',size);
+    window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;},{passive:true});
+    document.addEventListener('mouseleave',function(){mx=my=-999;});
+    if(reduce)draw(0);else requestAnimationFrame(loop);
+  })();
 
   /* hero kanban board (interactive) */
   (function(){

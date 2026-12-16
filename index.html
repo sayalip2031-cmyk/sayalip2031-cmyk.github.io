@@ -1259,7 +1259,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     function mk(p){p=p||{};p.x=rnd(0,W);p.y=rnd(0,H);p.z=rnd(.4,1.4);p.vx=rnd(-.15,.15);p.vy=rnd(-.15,.15);
       p.r=rnd(1,2.3);p.c=pal[Math.floor(Math.random()*pal.length)];p.base=rnd(.16,.30);p.tw=rnd(0,6.28);p.life=rnd(400,900);p.age=Math.floor(rnd(0,p.life));return p;}
     function size(){W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-      var n=W<768?55:120;while(ps.length<n)ps.push(mk());ps.length=n;}
+      var n=W<768?90:200;while(ps.length<n)ps.push(mk());ps.length=n;}
     size();window.addEventListener('resize',size);
     window.addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;if(mx<-999){mx=tx;my=ty;}},{passive:true});
     document.addEventListener('mouseleave',function(){tx=ty=mx=my=-9999;});
@@ -1270,7 +1270,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     function frame(){
       ctx.clearRect(0,0,W,H);
       if(mx>-999){mx+=(tx-mx)*.12;my+=(ty-my)*.12;}
-      var d=drift*.18;drift*=.82;
+      var d=Math.max(-14,Math.min(14,drift*.18));drift*=.82;
       for(var i=0;i<ps.length;i++){var p=ps[i];
         var dx=p.x-mx,dy=p.y-my,dd=Math.sqrt(dx*dx+dy*dy);
         if(dd<140&&dd>.5){var f=(140-dd)/140*.55;p.vx+=dx/dd*f;p.vy+=dy/dd*f;}

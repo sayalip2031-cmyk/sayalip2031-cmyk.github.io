@@ -690,6 +690,22 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
 #experience .edu h4{color:var(--ink)}
 #experience .edu .where{color:#2F5BFF}
 #experience .edu p,#experience .kit ul{color:#3D4757}
+/* interactive sprint board */
+.kcard{cursor:pointer;transition:transform .15s,box-shadow .15s;user-select:none}
+.hero .kcard{border-left:3px solid var(--k,#2F5BFF)}
+.hero .kcard:hover,.hero .kcard:focus-visible{transform:translateY(-2px);box-shadow:0 6px 14px rgba(12,23,38,.12);outline:none}
+.hero .kcard:focus-visible{box-shadow:0 0 0 2px var(--k,#2F5BFF)}
+.kcard.dragging{opacity:.35}
+.hero .col{transition:background .15s,box-shadow .15s}
+.hero .col.over{background:#E8EEFF;box-shadow:inset 0 0 0 2px #2F5BFF}
+.board-ctl{display:flex;align-items:center;gap:10px}
+#boardPlay{font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#2F5BFF;background:#EEF2FF;border:1px solid #C9D5FF;border-radius:999px;padding:5px 10px;cursor:pointer}
+#boardPlay:hover{background:#2F5BFF;color:#fff}
+.board-tip{margin:10px 2px 0;min-height:34px;font:400 12.5px/1.45 var(--body);color:#586374}
+.board-tip b{color:var(--ink);font-weight:600}
+.shipped b{display:inline-block}
+.shipped.pop b{animation:shipPop .5s ease}
+@keyframes shipPop{50%{transform:scale(1.6)}}
 /* about Q&A */
 .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .qa .q{background:var(--card);border:1px solid var(--rule);border-top:4px solid #2F5BFF;border-radius:14px;padding:22px 24px}
@@ -735,14 +751,15 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
           <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
       </div>
-      <div class="board" aria-label="Animated product board illustration">
-        <div class="board-top"><span><b>Sprint board</b> · illustrative</span><span class="shipped">Shipped: <b id="shipCount">3</b></span></div>
+      <div class="board" id="board" aria-label="Interactive product sprint board">
+        <div class="board-top"><span><b>Product sprint</b> · try it</span><span class="board-ctl"><button type="button" id="boardPlay" aria-pressed="true">Pause</button><span class="shipped">Shipped: <b id="shipCount">3</b></span></span></div>
         <div class="cols" id="cols">
           <div class="col" data-col="0"><h5>Backlog <i></i></h5></div>
           <div class="col" data-col="1"><h5>In progress <i></i></h5></div>
           <div class="col" data-col="2"><h5>Review <i></i></h5></div>
           <div class="col done" data-col="3"><h5>Shipped <i></i></h5></div>
         </div>
+        <p class="board-tip" id="boardTip">Click a card to move it forward, or drag it to any column. Hover to see what each task means.</p>
         <div class="board-foot"><span>Sprint progress</span><span class="bar"><i id="sprintBar"></i></span><span id="sprintPct">0%</span></div>
       </div>
     </div>
@@ -1230,23 +1247,65 @@ nav ul a:hover,nav ul a.on{color:var(--ink)}
 (function(){
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* hero kanban board */
+  /* hero kanban board (interactive) */
   (function(){
-    var items=[["Hourly live view","Feature","#14B37D"],["Gap alert for missing data","Feature","#E5407A"],["Role-fit shortlist","Feature","#2F5BFF"],["Customer review notes","Research","#D99A00"],["Weekly report export","Feature","#14B37D"],["Onboarding flow","UX","#7A4DF0"],["Fix: shift filter","Bug","#E5484D"],["User interviews","Research","#D99A00"],["Diagnostic verdict screen","Feature","#2F5BFF"],["OEE trend chart","Feature","#0E9FC0"]];
-    var cols=[].slice.call(document.querySelectorAll('#cols .col'));
-    var cards=items.map(function(it,i){var d=document.createElement('div');d.className='kcard';d.style.setProperty('--k',it[2]);d.innerHTML=it[0]+'<small>'+it[1]+'</small>';return {el:d,col:[0,0,0,1,1,2,3,3,3,0][i]};});
-    var shipped=3,ship=document.getElementById('shipCount'),bar=document.getElementById('sprintBar'),pct=document.getElementById('sprintPct');
+    var items=[
+      ["User interviews","Discovery","#D99A00","Talk to real users first to find the pain point worth solving."],
+      ["Define North Star metric","Metrics","#0E9FC0","Pick the one number that shows users are getting value."],
+      ["RICE-score the backlog","Prioritise","#7A4DF0","Rank ideas by reach, impact, confidence and effort."],
+      ["Write PRD","PRD","#2F5BFF","Problem, goals, scope and success metrics in one shared doc."],
+      ["Wireframes in Figma","UX","#E5407A","Sketch the flow and test it with users before any code."],
+      ["User stories + AC","Delivery","#14B37D","Turn the PRD into tickets the team can build and test."],
+      ["A/B test: pricing page","Experiment","#E5484D","Ship two versions and keep the one that converts better."],
+      ["Sprint review & demo","Agile","#14B37D","Show working software to stakeholders and collect feedback."],
+      ["Launch plan & GTM","Launch","#2F5BFF","Who it is for, how they hear about it, how we measure success."],
+      ["Funnel drop-off analysis","Analytics","#0E9FC0","Find where users leave the journey and why."]
+    ];
+    var start=[3,3,3,2,1,1,0,0,0,0];
+    var board=document.getElementById('board'),cols=[].slice.call(document.querySelectorAll('#cols .col'));
+    var tip=document.getElementById('boardTip'),btn=document.getElementById('boardPlay');
+    var ship=document.getElementById('shipCount'),bar=document.getElementById('sprintBar'),pct=document.getElementById('sprintPct');
+    var shipped=3,auto=!reduce,hovering=false,dragged=null,defTip=tip.innerHTML,lock=0;
+    var cards=items.map(function(it,i){
+      var d=document.createElement('div');d.className='kcard';d.tabIndex=0;d.draggable=true;
+      d.setAttribute('role','button');d.setAttribute('aria-label',it[0]+', '+it[1]+'. Press Enter to move to the next stage.');
+      d.style.setProperty('--k',it[2]);d.innerHTML=it[0]+'<small>'+it[1]+'</small>';
+      var c={el:d,col:start[i],tip:it[3],name:it[0]};d._c=c;return c;});
+    var names=['Backlog','In progress','Review','Shipped'];
     function place(c,anim){cols[c.col].appendChild(c.el);if(anim){c.el.classList.remove('arrive');void c.el.offsetWidth;c.el.classList.add('arrive');}}
-    function counts(){cols.forEach(function(col,i){col.querySelector('h5 i').textContent=cards.filter(function(c){return c.col===i;}).length;});var done=cards.filter(function(c){return c.col===3;}).length;var p=Math.round(done/cards.length*100);bar.style.width=p+'%';pct.textContent=p+'%';ship.textContent=shipped;}
-    cards.forEach(function(c){place(c,false);});counts();
-    if(reduce)return;
+    function counts(){cols.forEach(function(col,i){col.querySelector('h5 i').textContent=cards.filter(function(c){return c.col===i;}).length;});
+      var done=cards.filter(function(c){return c.col===3;}).length;var p=Math.round(done/cards.length*100);bar.style.width=p+'%';pct.textContent=p+'%';ship.textContent=shipped;}
+    function pop(){var s=ship.parentNode;s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop');}
+    function moveTo(c,to){if(to===c.col)return;var was=c.col;c.col=to;if(to===3&&was!==3){shipped++;pop();}place(c,true);counts();
+      lock=Date.now();tip.innerHTML='<b>'+c.name+'</b> moved to <b>'+names[to]+'</b>. '+c.tip;}
+    function next(c){moveTo(c,c.col===3?0:c.col+1);}
+    cards.forEach(function(c){place(c,false);
+      c.el.addEventListener('click',function(){next(c);});
+      c.el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();next(c);c.el.focus();}});
+      c.el.addEventListener('mouseenter',function(){if(Date.now()-lock<1600)return;tip.innerHTML='<b>'+c.name+'</b> · '+c.tip;});
+      c.el.addEventListener('focus',function(){tip.innerHTML='<b>'+c.name+'</b> · '+c.tip;});
+      c.el.addEventListener('dragstart',function(e){dragged=c;c.el.classList.add('dragging');try{e.dataTransfer.setData('text/plain',c.name);e.dataTransfer.effectAllowed='move';}catch(x){}});
+      c.el.addEventListener('dragend',function(){c.el.classList.remove('dragging');cols.forEach(function(k){k.classList.remove('over');});dragged=null;});
+    });
+    cols.forEach(function(col,i){
+      col.addEventListener('dragover',function(e){if(!dragged)return;e.preventDefault();col.classList.add('over');});
+      col.addEventListener('dragleave',function(){col.classList.remove('over');});
+      col.addEventListener('drop',function(e){e.preventDefault();col.classList.remove('over');if(dragged)moveTo(dragged,i);});
+    });
+    counts();
+    board.addEventListener('mouseenter',function(){hovering=true;});
+    board.addEventListener('mouseleave',function(){hovering=false;tip.innerHTML=defTip;});
+    function setAuto(v){auto=v;btn.setAttribute('aria-pressed',v?'true':'false');btn.textContent=v?'❚❚ Pause':'▶ Auto-play';}
+    setAuto(auto);
+    btn.addEventListener('click',function(){setAuto(!auto);});
     setInterval(function(){
+      if(!auto||hovering||document.hidden)return;
       var movable=cards.filter(function(c){return c.col<3;});
       if(!movable.length){cards.forEach(function(c){c.col=0;place(c,true);});counts();return;}
       var inShip=cards.filter(function(c){return c.col===3;});
       if(inShip.length>=4&&Math.random()<0.5){var o=inShip[0];o.col=0;place(o,true);counts();return;}
-      var c=movable[Math.floor(Math.random()*movable.length)];c.col++;if(c.col===3)shipped++;place(c,true);counts();
-    },1700);
+      var c=movable[Math.floor(Math.random()*movable.length)];c.col++;if(c.col===3){shipped++;pop();}place(c,true);counts();
+    },1900);
   })();
 
   /* DowntimeIQ mock */

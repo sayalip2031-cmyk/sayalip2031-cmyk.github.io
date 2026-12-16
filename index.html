@@ -710,6 +710,29 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .shipped b{display:inline-block}
 .shipped.pop b{animation:shipPop .5s ease}
 @keyframes shipPop{50%{transform:scale(1.6)}}
+/* case study viewer */
+.cases{border-top:1px solid var(--rule)}
+.cv-wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+.cv{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;align-items:start}
+.cv-nav{position:sticky;top:84px;display:flex;flex-direction:column;gap:9px}
+.cv-tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--c);transition:transform .2s,box-shadow .2s,background .2s}
+.cv-tab .n{font:800 24px/1 var(--display);font-stretch:125%;color:transparent;-webkit-text-stroke:1.2px var(--c);min-width:38px;transition:color .2s}
+.cv-tab b{display:block;font:600 14.5px/1.25 var(--body);color:var(--ink)}
+.cv-tab small{display:block;margin-top:4px;font:500 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cv-tab:hover{transform:translateX(4px);box-shadow:0 6px 16px rgba(12,23,38,.08)}
+.cv-tab.on{background:var(--c-soft);box-shadow:0 8px 22px rgba(12,23,38,.10);transform:translateX(4px)}
+.cv-tab.on .n{color:var(--c)}
+.cv-tab:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.cv-stage{min-width:0}
+.cv-stage .case{padding:0;border-top:0;display:none}
+.cv-stage .case.on{display:block;animation:cvIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes cvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cv-stage .case>.wrap{max-width:none;padding:0}
+.cv-pager{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding-top:18px;border-top:1px solid var(--rule);font:500 12px/1 var(--mono);color:var(--muted);letter-spacing:.06em}
+.cv-pager button{all:unset;cursor:pointer;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);padding:11px 16px;border:1px solid var(--rule);border-radius:999px;background:var(--card);transition:background .2s,color .2s}
+.cv-pager button:hover{background:var(--accent);color:#fff}
+@media (max-width:900px){.cv{grid-template-columns:1fr;gap:18px}.cv-nav{top:58px;z-index:5;flex-direction:row;overflow-x:auto;padding:8px 2px;margin:0 -2px;background:rgba(241,243,246,.94);backdrop-filter:blur(6px);scrollbar-width:none}.cv-tab{flex:0 0 auto;padding:9px 12px}.cv-tab small{display:none}.cv-tab .n{font-size:18px;min-width:26px}.cv-tab:hover,.cv-tab.on{transform:none}}
+@media (prefers-reduced-motion:reduce){.cv-stage .case.on{animation:none}}
 /* about Q&A */
 .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .qa .q{background:var(--card);border:1px solid var(--rule);border-top:4px solid #2F5BFF;border-radius:14px;padding:22px 24px}
@@ -833,6 +856,22 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   </div>
 </section>
 
+<section id="cases" class="cases">
+<div class="cv-wrap">
+  <div class="sec-head" data-rv>
+    <h2>Case studies</h2>
+    <p class="prose">Six projects, one at a time. Pick one to read the full story.</p>
+  </div>
+  <div class="cv">
+    <aside class="cv-nav" role="tablist" aria-label="Case studies">
+      <button type="button" class="cv-tab c-pink" role="tab" data-case="cycle-monitor" aria-controls="cycle-monitor" aria-selected="false"><span class="n">01</span><span class="t"><b>Sterilization data monitor</b><small>Equitron Medica · 2021–23</small></span></button>
+      <button type="button" class="cv-tab c-violet" role="tab" data-case="petri-line" aria-controls="petri-line" aria-selected="false"><span class="n">02</span><span class="t"><b>Petri dish filling line</b><small>Equitron Medica · 2021–23</small></span></button>
+      <button type="button" class="cv-tab c-yellow" role="tab" data-case="robotic-arm" aria-controls="robotic-arm" aria-selected="false"><span class="n">03</span><span class="t"><b>Robotic welding system</b><small>Patil Automation · 2023–24</small></span></button>
+      <button type="button" class="cv-tab c-cyan" role="tab" data-case="connector-machines" aria-controls="connector-machines" aria-selected="false"><span class="n">04</span><span class="t"><b>New connector machines</b><small>TE Connectivity · 2024–now</small></span></button>
+      <button type="button" class="cv-tab c-green" role="tab" data-case="downtimeiq" aria-controls="downtimeiq" aria-selected="false"><span class="n">05</span><span class="t"><b>DowntimeIQ</b><small>TE Connectivity · 2025</small></span></button>
+      <button type="button" class="cv-tab c-blue" role="tab" data-case="deltapath" aria-controls="deltapath" aria-selected="false"><span class="n">06</span><span class="t"><b>Deltapath</b><small>IIM Ranchi · 2026</small></span></button>
+    </aside>
+    <div class="cv-stage">
 <!-- 01 Cycle monitor -->
 <section class="case c-pink" id="cycle-monitor">
   <div class="wrap">
@@ -1065,6 +1104,11 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <div class="decision" data-rv><span class="k">Key decision</span><p>RICE alone ranked a one-week privacy fix above the core diagnostic, because cheap work scores high. I used MoSCoW to decide what goes into the release and RICE to decide the order within it.</p></div>
     <div class="userzero" data-rv><b>Test first</b><p>Before building anything else, I’d check one thing: do stalled job-seekers finish the diagnostic without signing up? If completion stays under 65%, the MVP is cut wrong, and that matters more than any feature on the roadmap.</p></div>
   </div>
+</section>
+      <div class="cv-pager"><button type="button" id="cvPrev">← Previous</button><span id="cvPos">1 / 6</span><button type="button" id="cvNext">Next →</button></div>
+    </div>
+  </div>
+</div>
 </section>
 
 <section id="approach" style="border-top:1px solid var(--rule)">
@@ -1364,6 +1408,28 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
       if(inShip.length>=4&&Math.random()<0.5){var o=inShip[0];o.col=0;place(o,true);counts();return;}
       var c=movable[Math.floor(Math.random()*movable.length)];c.col++;if(c.col===3){shipped++;pop();}place(c,true);counts();
     },1900);
+  })();
+
+  /* case study viewer */
+  (function(){
+    var tabs=[].slice.call(document.querySelectorAll('.cv-tab'));if(!tabs.length)return;
+    var ids=tabs.map(function(t){return t.getAttribute('data-case');});
+    var stage=document.querySelector('.cv-stage'),pos=document.getElementById('cvPos'),cur=-1;
+    function goTop(){var el=document.getElementById('cases');if(window.lenis){window.lenis.scrollTo(el,{offset:-8});}else{el.scrollIntoView({behavior:reduce?'auto':'smooth'});}}
+    function show(i,scroll){if(i<0)i=ids.length-1;if(i>=ids.length)i=0;
+      if(i!==cur){ids.forEach(function(id,k){var s=document.getElementById(id);if(s)s.classList.toggle('on',k===i);tabs[k].classList.toggle('on',k===i);tabs[k].setAttribute('aria-selected',k===i?'true':'false');tabs[k].tabIndex=k===i?0:-1;});
+        cur=i;pos.textContent=(i+1)+' / '+ids.length;
+        if(tabs[i].scrollIntoView&&window.innerWidth<900){try{tabs[i].scrollIntoView({block:'nearest',inline:'center'});}catch(x){}}}
+      if(scroll)goTop();}
+    tabs.forEach(function(t,k){t.addEventListener('click',function(){show(k,stage.getBoundingClientRect().top<0);});
+      t.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();show(k+1,false);tabs[cur].focus();}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();show(k-1,false);tabs[cur].focus();}});});
+    document.getElementById('cvPrev').addEventListener('click',function(){show(cur-1,true);});
+    document.getElementById('cvNext').addEventListener('click',function(){show(cur+1,true);});
+    window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+      var k=ids.indexOf(a.getAttribute('href').slice(1));if(k<0)return;e.preventDefault();e.stopPropagation();show(k,true);
+      try{history.replaceState(null,'','#'+ids[k]);}catch(x){}},true);
+    var h=(location.hash||'').slice(1),hk=ids.indexOf(h);
+    show(hk<0?0:hk,false);if(hk>=0)setTimeout(goTop,60);
   })();
 
   /* DowntimeIQ mock */
